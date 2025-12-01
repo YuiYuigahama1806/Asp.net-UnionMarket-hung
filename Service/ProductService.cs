@@ -1,18 +1,18 @@
 ﻿using UnionMarket.Data.Repositories;
 using UnionMarket.DTOs;
-
+using UnionMarket.Models;
 using UnionMarket.Models.Entities;
 
 namespace UnionMarket.Service
 {
     public interface IProductService
     {
-        Task<ProductDTO> CreateAsync(Product product);
+        Task<ProductDTO> CreateAsync(Product product,Guid userid);
         Task<ProductDTO?> UpdateAsync(string id, Product product);
         Task<bool> DeleteAsync(string id);
         Task<ProductDTO?> GetByIdAsync(string id);
         Task<ProductDTO> GetByNameAsync(string name);
-        Task<IEnumerable<ProductDTO>> GetAllProduct(Guid userId);
+        Task<PageModelView<Product>> GetAllProduct(Guid userId,PageModel page);
     }
 
     public class ProductService : IProductService
@@ -22,10 +22,10 @@ namespace UnionMarket.Service
         
             _productRepository = productRepository;
         }
-        public async Task<ProductDTO> CreateAsync(Product product)
+        public async Task<ProductDTO> CreateAsync(Product product, Guid userid)
         {
             ProductDTO productDTO = new ProductDTO();
-            var x= await _productRepository.AddProductAsync(product);
+            var x= await _productRepository.AddProductAsync(product,userid);
             productDTO.Description = product.Description;
             productDTO.Name = product.Name;
             productDTO.Id = Guid.NewGuid().ToString();
@@ -41,22 +41,14 @@ namespace UnionMarket.Service
         }
 
 
-        public async Task<IEnumerable<ProductDTO>> GetAllProduct(Guid userId)
+        public async Task<PageModelView<Product>> GetAllProduct(Guid userId, PageModel page)
         {
-            List<ProductDTO> x = new List<ProductDTO>();
-            var products= await _productRepository.GetAllAsync(userId);
+            
+            var products= await _productRepository.GetAllAsync(userId, page);
            
-            foreach(var product in products)
-            {
-                ProductDTO a = new ProductDTO();
-                a.Name = product.Name;
-                a.Price = product.Price;
-                a.Id = product.Id.ToString();
-                a.Description = product.Description;
-                x.Add(a);
-            }
+            
 
-            return x;
+            return products;
         }
 
         public async Task<ProductDTO?> GetByIdAsync(string id)

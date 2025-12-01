@@ -1,16 +1,16 @@
 ﻿using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
+using UnionMarket.Models;
 using UnionMarket.Models.Entities;
 namespace UnionMarket.Data.Repositories
 {
 
     public interface IProductRepository
     {
-        Task<IEnumerable<Product>> GetAllAsync(Guid userId);
+        Task<PageModelView<Product>> GetAllAsync(Guid userId, PageModel page);
         Task<Product?> GetDetailAsync(string id);
-        Task<Product> AddProductAsync(Product x);
+        Task<Product> AddProductAsync(Product x, Guid userid);
         Task<Product?> UpdateProductAsync(string id, Product x);
         Task<bool> DeleteProductAsync(string id);
 
@@ -25,12 +25,27 @@ namespace UnionMarket.Data.Repositories
             _context = context;
         
         }
-        public async Task<Product> AddProductAsync(Product x)
+        public async Task<Product> AddProductAsync(Product product , Guid userid)
         {
-                if(x == null) throw new ArgumentNullException(nameof(x));
-                _context.Products.Add(x);
-                await _context.SaveChangesAsync();
-                return x; 
+            if (product == null)
+                throw new ArgumentNullException(nameof(product));
+
+            // Lấy shop của user
+            var shop = await _context.Shops
+                .FirstOrDefaultAsync(s => s.UserId == userid);
+
+            if (shop == null)
+                throw new Exception("User chưa có shop, không thể thêm sản phẩm");
+
+            // Gán shop cho sản phẩm
+            product.Id = Guid.NewGuid();      // nếu db không tự sinh
+            product.ShopId = shop.Id;         // bắt buộc
+            product.CreatedAt = DateTime.Now; // nếu có field này
+
+            _context.Products.Add(product);
+            await _context.SaveChangesAsync();
+
+            return product;
 
         }
 
@@ -54,21 +69,46 @@ namespace UnionMarket.Data.Repositories
             return true;
         }
 
-        public async Task<IEnumerable<Product>> GetAllAsync(Guid userId)
+        public async Task<PageModelView<Product>> GetAllAsync(Guid userId, PageModel page)
         {
             var shop = await _context.Shops
-         .FirstOrDefaultAsync(s => s.UserId == userId);
+                .FirstOrDefaultAsync(s => s.UserId == userId);
 
             if (shop == null)
-                return new List<Product>();
+                return new PageModelView<Product>
+                {
+                    Data = new List<Product>(),
+                    TotalRecords = 0,
+                    Page = page.Page,
+                    PageSize = page.PageSize,
+                    TotalPages = 0
+                };
 
-            // 2. Lấy sản phẩm của shop
-            var products = await _context.Products
-                .Where(p => p.ShopId == shop.Id)
+            // Query gốc
+            var query = _context.Products
+                .Where(p => p.ShopId == shop.Id);
+
+            // Tổng số bản ghi
+            var totalRecords = await query.CountAsync();
+
+            // Dữ liệu của trang hiện tại
+            var products = await query
+                .Skip((page.Page - 1) * page.PageSize)
+                .Take(page.PageSize)
                 .ToListAsync();
 
-            return products;
+            var totalPages = (int)Math.Ceiling((double)totalRecords / page.PageSize);
+
+            return new PageModelView<Product>
+            {
+                Data = products,
+                TotalRecords = totalRecords,
+                Page = page.Page,
+                PageSize = page.PageSize,
+                TotalPages = totalPages
+            };
         }
+
 
         public async Task<Product?> GetDetailAsync(string id)
         {

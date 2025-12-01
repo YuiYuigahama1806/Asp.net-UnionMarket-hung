@@ -37,10 +37,9 @@ namespace UnionMarket.Controllers
                 Response.Cookies.Append("jwt", token, new CookieOptions
                 {
                     HttpOnly = true,
-
-
                     Expires = DateTimeOffset.UtcNow.AddMinutes(20),
-                    SameSite = SameSiteMode.Lax
+                    SameSite = SameSiteMode.None,
+                    Secure = true
                 });
                 return Ok(user);
             }
@@ -48,7 +47,7 @@ namespace UnionMarket.Controllers
 
         }
 
-        [Authorize(Roles = "ADMIN")]
+       
         [HttpGet("me")]
         public IActionResult Me()
         {

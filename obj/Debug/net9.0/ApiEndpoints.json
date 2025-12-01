@@ -39,13 +39,19 @@
     "ContainingType": "UnionMarket.Controllers.ProductControler",
     "Method": "GetProducts",
     "RelativePath": "product",
-    "HttpMethod": "GET",
+    "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "page",
+        "Type": "UnionMarket.Models.PageModel",
+        "IsRequired": true
+      }
+    ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[UnionMarket.DTOs.ProductDTO, UnionMarket, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "UnionMarket.Models.PageModelView\u00601[[UnionMarket.Models.Entities.Product, UnionMarket, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -91,13 +97,13 @@
     "Parameters": [
       {
         "Name": "product",
-        "Type": "UnionMarket.Validators.ProductValidator",
+        "Type": "UnionMarket.Models.Entities.Product",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[UnionMarket.DTOs.ProductDTO, UnionMarket, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[UnionMarket.Models.Entities.Product, UnionMarket, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

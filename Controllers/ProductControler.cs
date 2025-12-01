@@ -9,6 +9,7 @@ using System.Security.Claims;
 using System.Text;
 using UnionMarket.Data;
 using UnionMarket.DTOs;
+using UnionMarket.Models;
 using UnionMarket.Models.Entities;
 using UnionMarket.Service;
 using UnionMarket.Validators;
@@ -43,24 +44,17 @@ namespace UnionMarket.Controllers
 
         //Thêm sản phẩm
         [HttpPost("add")]
-        [Authorize(Roles = "ADMIN")]
-        public async Task<ActionResult<IEnumerable<ProductDTO?>>> AddProducts([FromBody] ProductValidator product)
+        [Authorize(Roles = "SELLER")]
+        public async Task<ActionResult<IEnumerable<Product>>> AddProducts([FromBody] Product product)
         {
-            var newProduct = new Product
-            {
-                // Giả sử Product model của bạn có các thuộc tính này
-                Name = product.Name,
-                Price = product.Price,
-                Description= product.Description
-
-                // Sao chép các thuộc tính khác nếu có...
-            };
-            var x = await _productService.CreateAsync(newProduct);
+            var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var userId = Guid.Parse(userIdStr);
+            var x = await _productService.CreateAsync(product,userId);
 ;         
             return Ok(x);
         }
         [HttpDelete("delete/{id}")]
-        [Authorize(Roles = "ADMIN")]
+        [Authorize(Roles = "SELLER")]
 
 
         public async Task<bool> DeleteProducts(string id)
@@ -70,47 +64,21 @@ namespace UnionMarket.Controllers
         }
 
 
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductDTO>>> GetProducts()
+        [HttpPost]
+        public async Task<ActionResult<PageModelView<Product>>> GetProducts(PageModel page)
         {
-            //    var candidateClaims = User.Claims
-            //.Where(c =>
-            //    c.Type == ClaimTypes.NameIdentifier ||
-            //    c.Type == JwtRegisteredClaimNames.NameId)
-            //.ToList();
-
-            //    if (!candidateClaims.Any())
-            //        return Unauthorized("Không tìm thấy userId trong token");
-
-            //    Guid userId = Guid.Empty;
-            //    string userIdStr = null;
-
-            //    // Chọn claim nào có value parse được Guid
-            //    foreach (var claim in candidateClaims)
-            //    {
-            //        Console.WriteLine($"Candidate NameIdentifier = [{claim.Value}]");
-            //        if (Guid.TryParse(claim.Value?.Trim(), out userId))
-            //        {
-            //            userIdStr = claim.Value;
-            //            break;
-            //        }
-            //    }
-
-            //    if (userIdStr == null)
-            //        return BadRequest("UserId trong token không đúng định dạng GUID");
-
-            //    Console.WriteLine("Final UserId = " + userId);
-
+            
 
             var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userIdStr == null) return NotFound();
             var userId = Guid.Parse(userIdStr);
-            var x = await _productService.GetAllProduct(userId);
+            var x = await _productService.GetAllProduct(userId,page);
             return Ok(x);
         }
 
 
         [HttpPut("update/{id}")]
-        [Authorize(Roles = "ADMIN")]
+        [Authorize(Roles = "SELLER")]
         public async Task<ActionResult<IEnumerable<ProductDTO>>> UpdateProducts(string id,[FromBody] ProductValidator product)
         {
 
@@ -132,7 +100,7 @@ namespace UnionMarket.Controllers
             
         }
         [HttpGet("admin")]
-        [Authorize(Roles ="ADMIN")]
+        [Authorize(Roles ="SELLER")]
         public async Task<IActionResult> update()
         {
             await _context.SaveChangesAsync();

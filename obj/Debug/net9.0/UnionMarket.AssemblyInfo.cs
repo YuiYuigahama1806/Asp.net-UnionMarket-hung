@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UnionMarket")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13d8fc31614ef4d79b52b32b1b4285ca1ae312de")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6e5bfd24f8636a51760e71ec87c2775a48594d5c")]
 [assembly: System.Reflection.AssemblyProductAttribute("UnionMarket")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UnionMarket")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
