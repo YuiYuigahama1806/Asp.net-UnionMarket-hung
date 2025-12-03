@@ -79,7 +79,7 @@ public partial class UnionMarketContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlServer("Server=DESKTOP-7J5LOJP\\MSSQLSERVER01,1433;Database=UnionMarket;User Id=sa;Password=123456789;TrustServerCertificate=True;")
+        optionsBuilder.UseSqlServer("Server=DESKTOP-EV9LEU6;Database=UnionMarket;User Id=appuser;Password=123456789;TrustServerCertificate=True;")
            .UseSnakeCaseNamingConvention();
         
     }

@@ -33,7 +33,17 @@
     "IsController": true,
     "Order": 0,
     "Parameters": [],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "UnionMarket.Models.Common.ApiResponse\u00601[[System.Collections.Generic.List\u00601[[UnionMarket.DTOs.CategoryTreeDto, UnionMarket, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "UnionMarket.Controllers.ProductControler",
@@ -77,7 +87,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[UnionMarket.DTOs.ProductDTO, UnionMarket, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "UnionMarket.DTOs.ProductDTO",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -103,7 +113,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[UnionMarket.Models.Entities.Product, UnionMarket, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "UnionMarket.Models.Entities.Product",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -170,7 +180,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[UnionMarket.DTOs.ProductDTO, UnionMarket, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "UnionMarket.DTOs.ProductDTO",
         "MediaTypes": [
           "text/plain",
           "application/json",

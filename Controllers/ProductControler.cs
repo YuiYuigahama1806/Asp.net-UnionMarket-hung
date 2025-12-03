@@ -32,7 +32,7 @@ namespace UnionMarket.Controllers
         }
        
         [HttpGet("{id}")]
-         public async Task<ActionResult<IEnumerable<ProductDTO>>> GetProductbyId(string id)
+         public async Task<ActionResult<ProductDTO>> GetProductbyId(string id)
         {
             var x = await _productService.GetByIdAsync(id);
             if (x == null)
@@ -45,7 +45,7 @@ namespace UnionMarket.Controllers
         //Thêm sản phẩm
         [HttpPost("add")]
         [Authorize(Roles = "SELLER")]
-        public async Task<ActionResult<IEnumerable<Product>>> AddProducts([FromBody] Product product)
+        public async Task<ActionResult<Product>> AddProducts([FromBody] Product product)
         {
             var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var userId = Guid.Parse(userIdStr);
@@ -79,7 +79,7 @@ namespace UnionMarket.Controllers
 
         [HttpPut("update/{id}")]
         [Authorize(Roles = "SELLER")]
-        public async Task<ActionResult<IEnumerable<ProductDTO>>> UpdateProducts(string id,[FromBody] ProductValidator product)
+        public async Task<ProductDTO> UpdateProducts(string id,[FromBody] ProductValidator product)
         {
 
             var newProduct = new Product
@@ -94,9 +94,9 @@ namespace UnionMarket.Controllers
             var x = await _productService.UpdateAsync(id, newProduct);
             if (x != null)
             {
-                return Ok(x);
+                return x;
             }
-            return NotFound();
+            return null; ;
             
         }
         [HttpGet("admin")]

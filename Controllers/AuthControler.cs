@@ -47,7 +47,7 @@ namespace UnionMarket.Controllers
 
         }
 
-       
+        [Authorize]  
         [HttpGet("me")]
         public IActionResult Me()
         {

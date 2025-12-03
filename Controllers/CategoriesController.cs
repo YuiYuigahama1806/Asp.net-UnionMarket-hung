@@ -5,6 +5,7 @@ using System.Security.Claims;
 using UnionMarket.Data;
 using UnionMarket.DTOs;
 using UnionMarket.Models;
+using UnionMarket.Models.Common;
 using UnionMarket.Models.Entities;
 using UnionMarket.Service;
 
@@ -23,21 +24,21 @@ namespace UnionMarket.Controllers
             
         }
         [HttpGet("tree")]
-        public async Task<IActionResult> GetCategoryTree()
+        public async Task<ActionResult<ApiResponse<List<CategoryTreeDto>>>> GetCategoryTree()
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var user = await _context.Users
-            .Include(x => x.Shop)
-            .FirstOrDefaultAsync(x => x.Id.ToString() == userId);
+            
 
-            var categories = await _context.ShopCategories.Where(c => c.ShopId == user.Shop.Id).ToListAsync();
+            var categories = await _context.Categories.ToListAsync();
 
             var tree = BuildTree(categories, null);
 
-            return Ok(tree);
+            return Ok(new ApiResponse<List<CategoryTreeDto>>
+            {
+                Data = tree
+            });
         }
 
-        private List<CategoryTreeDto> BuildTree(List<ShopCategory> all, Guid? parentId)
+        private List<CategoryTreeDto> BuildTree(List<Category> all, Guid? parentId)
         {
             return all
                 .Where(x => x.ParentId == parentId)
