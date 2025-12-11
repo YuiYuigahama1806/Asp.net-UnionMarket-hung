@@ -1,5 +1,77 @@
 [
   {
+    "ContainingType": "UnionMarket.Controllers.ExportProductController",
+    "Method": "Get",
+    "RelativePath": "api/ExportProduct",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[UnionMarket.Models.Entities.ExportProduct, UnionMarket, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "UnionMarket.Controllers.ExportProductController",
+    "Method": "Post",
+    "RelativePath": "api/ExportProduct",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "product",
+        "Type": "UnionMarket.Models.Entities.ExportProduct",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "UnionMarket.Models.Entities.ExportProduct",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "UnionMarket.Controllers.ImportProductController",
+    "Method": "GetAll",
+    "RelativePath": "api/ImportProduct",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "UnionMarket.Controllers.ImportProductController",
+    "Method": "Create",
+    "RelativePath": "api/ImportProduct",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "UnionMarket.Models.Entities.Import_Product",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "UnionMarket.Controllers.AuthControler",
     "Method": "Login",
     "RelativePath": "auth/login",

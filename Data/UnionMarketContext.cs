@@ -76,10 +76,19 @@ public partial class UnionMarketContext : DbContext
     public virtual DbSet<FlashSale> FlashSales { get; set; }
     public virtual DbSet<Report> Reports { get; set; }
 
+    //moiiiiiiiiiiii123
+    public DbSet<Import_Product> ImportProducts { get; set; }
+
+    // moi 222222224
+    public DbSet<ExportProduct> ExportProducts { get; set; }
+
+
+
+
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlServer("Server=DESKTOP-EV9LEU6;Database=UnionMarket;User Id=appuser;Password=123456789;TrustServerCertificate=True;")
+        optionsBuilder.UseSqlServer("Data Source=DESKTOP-MUUEIFA\\MSSQLSERVER01;Initial Catalog=UnionMarket;Persist Security Info=True;User ID=sa;Password=123456789;Encrypt=True;Trust Server Certificate=True")
            .UseSnakeCaseNamingConvention();
         
     }
@@ -108,8 +117,25 @@ public partial class UnionMarketContext : DbContext
 
         modelBuilder.Entity<Role>().ToTable("roles");
 
+        //moi
+        modelBuilder.Entity<Import_Product>(entity =>
+        {
+            entity.ToTable("import_product");  // đúng format snake_case
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+
+            entity.Property(e => e.Code).HasMaxLength(50);
+            entity.Property(e => e.Supplier).HasMaxLength(200);
+            entity.Property(e => e.Status).HasMaxLength(50);
+
+            entity.Property(e => e.Total).HasColumnType("decimal(18,2)");
+        });
+
+
         base.OnModelCreating(modelBuilder);
     }
+
+
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }
